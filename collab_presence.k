@@ -1,7 +1,7 @@
 namespace collab_presence;
 
 import std;
-import .internal.core;
+import .internal.collab_presence_core;
 
 struct Presence {
     status:     i64 = 0,
@@ -22,7 +22,7 @@ fn presence_diagnostic(rc: i64) -> const u8[:] {
 }
 
 fn set_presence(p: Presence&, status: i64, ts: i64) -> PresenceResult {
-    if !core::valid_presence_code(status) {
+    if !collab_presence_core::valid_presence_code(status) {
         return PresenceResult { ok: false, rc: 1, status: p.status, updated_at: p.updated_at };
     }
     if ts <= p.updated_at {
