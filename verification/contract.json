@@ -1,0 +1,8 @@
+{
+  "scope": "成员在线状态 (OFFLINE/ONLINE/AWAY/BUSY) 更新器，强制逻辑时间戳单调递增防止离线重连的过期状态覆盖最新状态。",
+  "domain": "状态码合法性与新旧时间戳共 16 组在线状态更新验证。",
+  "mutant": [
+    "    if ts <= p.updated_at {",
+    "    if ts < p.updated_at {"
+  ]
+}
