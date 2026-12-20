@@ -9,5 +9,10 @@ fn main() {
     let stale = collab_presence::set_presence(p, 0, 20);
     assert(!stale.ok && stale.rc == 2 && p.status == 1);
     assert(collab_presence::presence_diagnostic(stale.rc) == "stale_presence_timestamp");
+
+    let b1 = collab_presence::set_presence(p, 99, 30);
+    assert(!b1.ok && b1.rc == 1);
+    assert(collab_presence::presence_diagnostic(0) == "ok");
+    assert(collab_presence::presence_diagnostic(1) == "invalid_presence_status");
     print("E2E OK");
 }
