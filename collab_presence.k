@@ -15,13 +15,13 @@ struct PresenceResult {
     updated_at: i64  = 0,
 }
 
-fn presence_diagnostic(rc: i64) -> const u8[:] {
+inline fn presence_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_presence_status"; }
     return "stale_presence_timestamp";
 }
 
-fn set_presence(p: Presence&, status: i64, ts: i64) -> PresenceResult {
+inline fn set_presence(p: Presence&, status: i64, ts: i64) -> PresenceResult {
     if !collab_presence_core::valid_presence_code(status) {
         return PresenceResult { ok: false, rc: 1, status: p.status, updated_at: p.updated_at };
     }
